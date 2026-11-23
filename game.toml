@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Time Crisis"
+id = "SLUS-00405"
+players = 1
+exe = "disc/SLUS_004.05"
+disc = "disc/Time Crisis (USA).cue"
+discs = ["disc/Time Crisis (USA).cue"]
+disc_serials = ["SLUS-00405"]
+load_address = "0x80010000"
+entry_pc = "0x80013334"
+text_size = "0x000A2000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Time Crisis (USA) (Track 1).bin"
+cue_name = "Time Crisis (USA).cue"
+boot_exe = "SLUS_004.05"
+known_sizes = [39779376]
+known_md5 = [
+  "eebb81e94ffa5b43be62ca2ce1e832e3",
+]
+known_sha1 = [
+  "2e6afbd235523f82e8af52ae266bef2799764377",
+]
+known_crc32 = [
+  "cf674d41",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Time Crisis Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 33
+required_disc_fp = "ba5e3a9e8184bcadb87aae4562d3782d996ccecbbd8bc60d892e499678ec3e8c"

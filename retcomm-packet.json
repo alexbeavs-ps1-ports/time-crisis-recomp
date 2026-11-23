@@ -1,0 +1,98 @@
+{
+  "format_version": 1,
+  "id": "time-crisis-psx",
+  "name": "Time Crisis",
+  "kind": "recomp",
+  "platform": "psx",
+  "source_repo": "time-crisis-recomp",
+  "rom_identity": {
+    "crc32": [
+      "cf674d41"
+    ],
+    "md5": [
+      "eebb81e94ffa5b43be62ca2ce1e832e3"
+    ],
+    "sha1": [
+      "2e6afbd235523f82e8af52ae266bef2799764377"
+    ],
+    "disc_serials": [
+      "SLUS-00405"
+    ],
+    "sizes": [
+      39779376
+    ],
+    "filenames": [
+      "Time Crisis (USA).cue",
+      "Time Crisis (USA) (Track 1).bin"
+    ],
+    "track_counts": [
+      33
+    ],
+    "disc_fps": [
+      "ba5e3a9e8184bcadb87aae4562d3782d996ccecbbd8bc60d892e499678ec3e8c"
+    ],
+    "require_cue": true
+  },
+  "rom_extensions": [
+    ".cue",
+    ".bin",
+    ".chd"
+  ],
+  "bios_identity": {
+    "required": true,
+    "name": "SCPH1001.BIN",
+    "profile": "SCPH1001",
+    "crc32": [
+      "37157331"
+    ],
+    "md5": [
+      "924e392ed05558ffdb115408c263dccf"
+    ],
+    "sha1": [
+      "10155d8d6e6e832d6ea66db9bc098321fb5e8ebf"
+    ],
+    "sha256": [
+      "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+    ],
+    "sizes": [
+      524288
+    ],
+    "filenames": [
+      "SCPH1001.BIN"
+    ]
+  },
+  "release": {
+    "github": "alexbeavs-ps1-ports/time-crisis-recomp",
+    "allow_prerelease": false,
+    "asset_glob": {
+      "windows-x64": "time-crisis-*-windows-x64.zip",
+      "linux-x64": "time-crisis-*-linux-x64.zip",
+      "macos-arm64": "time-crisis-*-macos-arm64.zip",
+      "macos-x64": "time-crisis-*-macos-x64.zip"
+    }
+  },
+  "launch": {
+    "windows": "time_crisis.exe",
+    "linux": "time_crisis",
+    "macos": "time_crisis"
+  },
+  "build": {
+    "source": {
+      "github": "alexbeavs-ps1-ports/time-crisis-recomp",
+      "ref": ""
+    },
+    "toolchain": {
+      "id": "cmake-clang-v1",
+      "min_version": "1.0.14"
+    },
+    "generate": {
+      "engine": "psxrecomp",
+      "config": "game.toml"
+    },
+    "cmake": {
+      "build_dir": "build",
+      "target": "psx-runtime",
+      "config": "Release"
+    }
+  }
+}
